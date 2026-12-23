@@ -1,3 +1,9 @@
+project:
+  post-render:
+    # Tilpasser tabellene i Word-filer. Gjør ingenting med saros 1.x, som ikke har funksjonen.
+    # Sett linjen før et steg som lager PDF av Word-filene. Koden må ha doble anførselstegn ytterst.
+    - Rscript -e "if ('quarto_docx_post_render' %in% getNamespaceExports('saros')) saros::quarto_docx_post_render()"
+
 website:
   title: "PROSJEKTTITTEL"
   site-url: "prosjektforkortelse.nifu.no"
